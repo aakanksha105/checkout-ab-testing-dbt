@@ -1,0 +1,31 @@
+version: 2
+seeds:
+  - name: assignments
+    description: One randomized assignment per simulated visitor.
+    columns:
+      - name: visitor_id
+        data_tests: [not_null, unique]
+      - name: variant
+        data_tests: [not_null]
+      - name: assigned_on
+        data_tests: [not_null]
+  - name: orders
+    description: Simulated purchases including deliberate outside-window orders.
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+      - name: order_on
+        data_tests: [not_null]
+models:
+  - name: experiment_visitors
+    description: Seven-day intent-to-treat conversion outcome per visitor.
+    columns:
+      - name: visitor_id
+        data_tests: [not_null, unique]
+  - name: experiment_summary
+    description: Conversion and revenue per assigned visitor by experiment arm.
+    columns:
+      - name: variant
+        data_tests: [not_null, unique]
+  - name: experiment_inference
+    description: Two-proportion z statistic, 95 percent Wald interval, and allocation check.
