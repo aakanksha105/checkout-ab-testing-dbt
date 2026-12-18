@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: dim_device
+    columns:
+      - name: device_key
+        tests: [unique, not_null]
+  - name: dim_variant
+    columns:
+      - name: variant_key
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: fact_checkout
+    columns:
+      - name: visitor_id
+        tests: [unique, not_null]
